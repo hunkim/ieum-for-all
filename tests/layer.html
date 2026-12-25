@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>가짜 이음큐브 창</title>
+<body style="font:16px/1.6 system-ui;padding:24px"><b>가짜 이음큐브 창 (시험용)</b><pre id="out" style="white-space:pre-wrap"></pre>
+<script>
+let n = 0;
+const post = (m) => parent.postMessage({ version: 1, ...m }, "*");
+const collect = () => post({ type: "inside:collect", requestId: "collect-" + ++n });
+addEventListener("message", (e) => {
+  if (e.source !== parent) return;
+  if (e.data.type === "inside:context" && !n) collect();
+  if (e.data.type === "inside:ask") collect();
+  if (e.data.type === "inside:collected") out.textContent = e.data.result?.content?.body ?? "(본문 없음)";
+});
+post({ type: "inside:ready" });
+</script>

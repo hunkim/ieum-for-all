@@ -1,0 +1,91 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>둥둥이 시험</title>
+<style>body{font:16px/1.6 system-ui;margin:24px}iframe{width:1200px;height:700px;position:absolute;left:-9999px}</style>
+<h1 id="sum">시험 중</h1><ol id="list"></ol>
+<script>
+// [페이지, 들어 있어야 할 글, 없어야 할 글]
+const CASES = [
+  ["main", ["본문글"], ["메뉴글", "바닥글"]],
+  ["plain-sdk", [], ["본문글"]], // 이 스크립트 없이 SDK만 쓰면 본문이 비는 것을 확인
+  ["no-main", ["본문글"], ["메뉴글", "바닥글"]],
+  ["short-main", ["본문글"], ["메뉴글", "바닥글"]],
+  ["one-article", ["본문글"], ["옆글", "메뉴글"]],
+  ["many-articles", ["첫째글", "둘째글"], ["메뉴글", "바닥글"]],
+  ["selector", ["가격표글"], []],
+  ["bad-selector", ["본문글"], []],
+  ["ignore", ["본문글"], ["비밀글"]],
+  ["own-mark", ["직접글"], ["옆글"]],
+  ["private", ["본문글", "[redacted]"], ["someone@example.com", "010-1234-5678"]],
+];
+const wait = async (f, ms = 8000) => { for (const t = Date.now(); Date.now() - t < ms; await new Promise(r => setTimeout(r, 50))) { const v = f(); if (v) return v; } throw new Error("시간 초과"); };
+async function load(name) {
+  const f = document.createElement("iframe");
+  f.src = `cases/${name}.html`; document.body.append(f);
+  await new Promise(r => f.onload = r);
+  const w = f.contentWindow, got = [];
+  w.__MOAI_INSIDE_BRIDGE_DEBUG__ = true;
+  w.addEventListener("inside:bridge-debug", e => e.detail.message.type === "inside:collected" && got.push(e.detail.message.result));
+  await wait(() => w.InsideSDK);
+  if (name === "plain-sdk") w.InsideSDK.init({ partner: "test" });
+  await wait(() => w.InsideSDK.fab.element);
+  w.InsideSDK.open();
+  await wait(() => got.length);
+  return { f, w, got };
+}
+const results = [];
+const report = (name, bad) => { results.push([name, bad]); const li = document.createElement("li"); li.textContent = `${bad.length ? "실패" : "통과"} ${name} ${bad.join(", ")}`; list.append(li); };
+const check = (r, yes, no) => { const b = r.content?.body ?? ""; return [...yes.filter(t => !b.includes(t)).map(t => `없음: ${t}`), ...no.filter(t => b.includes(t)).map(t => `섞임: ${t}`)]; };
+(async () => {
+  for (const [name, yes, no] of CASES) {
+    try { const { f, got } = await load(name); report(name, check(got[0], yes, no)); f.remove(); } catch (e) { report(name, [e.message]); }
+  }
+  try { // 화면이 바뀐 뒤 질문하면 새 화면을 읽는다
+    const { f, w, got } = await load("spa");
+    const first = check(got[0], ["처음글"], []);
+    w.document.getElementById("app").innerHTML = `<main>나중글 ${"가나다라 ".repeat(60)}</main><div>옆글</div>`;
+    w.InsideSDK.ask("질문");
+    await wait(() => got.length > 1);
+    report("spa", [...first, ...check(got[1], ["나중글"], ["처음글", "옆글"])]); f.remove();
+  } catch (e) { report("spa", [e.message]); }
+  try { // 새 탭 방식
+    const f = document.createElement("iframe");
+    f.src = "cases/tab.html?id=7&token=abc&to=a@b.com#top"; document.body.append(f);
+    await new Promise(r => f.onload = r);
+    const w = f.contentWindow, opened = [], bad = [];
+    const ok = (name, v) => v || bad.push(name);
+    w.open = (u, t, o) => { opened.push([new URL(u), o]); return null; };
+    await wait(() => w.InsideSDK?.fab.element);
+    const box = await wait(() => [...w.document.querySelectorAll("[data-copilot-root]")].map(h => h.shadowRoot?.querySelector(".box")).find(Boolean));
+    const click = () => w.InsideSDK.fab.element.querySelector("button").click();
+    const input = box.querySelector("textarea"), go = box.querySelector(".go");
+    const type = v => { input.value = v; input.dispatchEvent(new w.Event("input")); };
+    const key = (k, o) => input.dispatchEvent(new w.KeyboardEvent("keydown", { key: k, bubbles: true, composed: true, cancelable: true, ...o }));
+    click();
+    ok("입력창이 안 열림", !box.hidden);
+    ok("SDK 창이 열림", ![...w.document.querySelectorAll("[data-copilot-root]")].some(h => h.shadowRoot?.querySelector("iframe")));
+    ok("빈 질문이 켜짐", go.disabled);
+    type("몇 시에 열어?");
+    key("Enter", { isComposing: true }); ok("한글 조합 중에 전송", !opened.length);
+    key("Enter", { shiftKey: true }); ok("줄바꿈이 전송", !opened.length);
+    key("Enter");
+    const q = opened[0]?.[0].searchParams.get("q") ?? "";
+    ok("질문이 맨 앞", q.startsWith("몇 시에 열어? (지금 보는 페이지: 빵집 안내 "));
+    ok("주소 정리", q.includes(` ${location.origin}/tests/cases/tab.html?id=7 )`));
+    for (const x of ["본문글", "알림띠"]) ok("없음: " + x, q.includes(x));
+    for (const x of ["메뉴글", "바닥글", "숨은글", "비밀글", "010-1234", "a@b.com", "abc"]) ok("섞임: " + x, !q.includes(x));
+    ok("너무 긺 " + q.length, q.length < 4500);
+    ok("답할 곳", opened[0]?.[0].href.startsWith("https://ai.daum.net/moai?w=ai&q="));
+    ok("보낸 뒤 안 닫힘", box.hidden);
+    click(); box.querySelector(".page button").click(); type("세종대왕은 몇 년에 태어났어?"); go.click();
+    ok("일반 질문", opened[1]?.[0].searchParams.get("q") === "세종대왕은 몇 년에 태어났어?");
+    click(); type("케이크 얼마야?"); go.click();
+    ok("긴 글에서 관련 부분", opened.pop()[0].searchParams.get("q").includes("케이크는 삼만원"));
+    click(); ok("다시 열 때 페이지가 빠짐", !box.querySelector(".page").hidden);
+    box.querySelector(".tips button").click(); ok("추천 질문", opened[2]?.[0].searchParams.get("q").startsWith("세 줄로 요약해줘 ("));
+    click(); key("Escape"); ok("Esc로 안 닫힘", box.hidden && opened.length === 3);
+    report("tab", bad); f.remove();
+  } catch (e) { report("tab", [e.message]); }
+  const bad = results.filter(r => r[1].length).length;
+  sum.textContent = document.title = bad ? `${bad}개 실패` : `${results.length}개 모두 통과`;
+  window.done = true;
+})();
+</script></html>
