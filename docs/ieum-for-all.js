@@ -1,14 +1,14 @@
-/*! doongdoong - 웹페이지에 이음큐브 둥둥이를 다는 한 줄 스크립트. MIT License. */
+/*! ieum-for-all - 웹페이지에 이음큐브 둥둥이를 다는 한 줄 스크립트. MIT License. */
 (function () {
   "use strict";
 
   var script = document.currentScript;
   var opt = (script && script.dataset) || {};
-  if (window.__doongdoong) return;
-  window.__doongdoong = true;
+  if (window.__ieumForAll) return;
+  window.__ieumForAll = true;
 
   var SDK = opt.sdk || "https://search1.daumcdn.net/search/statics/moai/inside/latest/inside-loader.js";
-  var PARTNER = opt.partner || "doongdoong";
+  var PARTNER = opt.partner || "ieum-for-all";
   var MARK = "data-moai-context"; // SDK가 "여기가 본문"으로 읽는 표시
   var SKIP = "data-moai-ignore"; // SDK가 건너뛰는 표시
   var MIN = 200; // SDK가 <main>을 본문으로 인정하는 최소 글자 수
@@ -28,7 +28,7 @@
     try {
       return Array.prototype.slice.call(document.querySelectorAll(selector));
     } catch (e) {
-      console.warn("[doongdoong] data-context 선택자가 잘못됐습니다: " + selector);
+      console.warn("[ieum-for-all] data-context 선택자가 잘못됐습니다: " + selector);
       return [];
     }
   }
@@ -123,9 +123,10 @@
   function answerUrl(question, withPage) {
     var q = question.trim().replace(/\s+/g, " ");
     if (withPage) {
-      var text = opt.text === "off" ? "" : pageText(q).trim();
+      // 이음큐브가 주소를 열어 읽는다. 주소로 읽을 수 없는 페이지만 data-text="on"으로 글을 함께 보낸다.
+      var text = opt.text === "on" ? pageText(q).trim() : "";
       q += " (지금 보는 페이지: " + (document.title || "").slice(0, 100) + " " + pageUrl() + " )" +
-        (text ? " 아래 페이지 내용을 먼저 보고, 없으면 아는 대로 답해줘. [페이지 내용] " + text : " 이 페이지를 보고 답해줘.");
+        (text ? " 아래 페이지 내용을 먼저 보고, 없으면 아는 대로 답해줘. [페이지 내용] " + text : "");
     }
     return ANSWER + encodeURIComponent(q.toWellFormed ? q.toWellFormed() : q);
   }
@@ -254,7 +255,7 @@
     sdk.on("open", function () {
       clearTimeout(timer);
       if (!ready) timer = setTimeout(function () {
-        console.warn("[doongdoong] 이음큐브가 응답하지 않습니다. 파트너 '" + PARTNER + "'가 " +
+        console.warn("[ieum-for-all] 이음큐브가 응답하지 않습니다. 파트너 '" + PARTNER + "'가 " +
           location.origin + "에서 허용되는지 확인해 주세요.");
       }, 10000);
     });
@@ -265,6 +266,6 @@
   var tag = document.createElement("script");
   tag.src = SDK;
   tag.async = true;
-  tag.onerror = function () { console.warn("[doongdoong] 둥둥이를 불러오지 못했습니다: " + SDK); };
+  tag.onerror = function () { console.warn("[ieum-for-all] 둥둥이를 불러오지 못했습니다: " + SDK); };
   document.head.appendChild(tag);
 })();

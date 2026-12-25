@@ -3,7 +3,7 @@
 코드 한 줄로 내 웹페이지에 #이음큐브 둥둥이를 답니다. 지금 보는 페이지에 대해서도, 다른 무엇이든 물어볼 수 있습니다!
 
 ```html
-<script src="https://hunkim.github.io/ieum-for-all/doongdoong.js" async></script>
+<script src="https://hunkim.github.io/ieum-for-all/ieum-for-all.js" async></script>
 ```
 
 `</body>` 바로 위에 붙여 넣으면 끝입니다. 여기서 바로 써 보셔요: https://hunkim.github.io/ieum-for-all/
@@ -11,7 +11,7 @@
 ## 어떻게 움직이나요
 
 1. 둥둥이를 누르면 페이지 안에 입력창이 뜹니다.
-2. 질문을 보내면 이음큐브(ai.daum.net)가 새 탭에서 열리고, 질문과 페이지 글이 입력창에 채워집니다. 전송을 한 번 눌러 주셔요.
+2. 질문을 보내면 이음큐브(ai.daum.net)가 새 탭에서 열리고, 질문과 페이지 주소가 입력창에 채워집니다. 전송을 한 번 눌러 주시면 그 페이지를 읽고 답합니다.
 3. 페이지 이름 옆의 ×를 누르면 질문만 보냅니다. 100자가 안 되는 짧은 질문은 이음큐브가 바로 답합니다.
 
 Daum 뉴스처럼 페이지 안에서 바로 답하게 하려면 ai.daum.net이 열어 주어야 합니다. 필요한 것은 [REQUEST.md](REQUEST.md)에 정리했습니다.
@@ -25,13 +25,15 @@ Daum 뉴스처럼 페이지 안에서 바로 답하게 하려면 ai.daum.net이 
 | `data-message` | 둥둥이 옆에 잠깐 나오는 말 | SDK 기본 문구 |
 | `data-theme` | `light`, `dark`, `system` | `system` |
 | `data-right`, `data-bottom` | 화면 끝에서 떨어진 거리(px) | `24` |
-| `data-context` | 본문으로 읽을 곳(CSS 선택자) | 자동 |
-| `data-text` | `off`면 페이지 글은 빼고 제목과 주소만 보냄 | 보냄 |
+| `data-text` | `on`이면 페이지 글도 함께 보냄 | `off` |
+| `data-context` | 글을 보낼 때 읽을 곳(CSS 선택자) | 자동 |
 | `data-open` | `window`면 새 탭 대신 작은 창 | 새 탭 |
 | `data-mode` | `inside`면 페이지 안에서 답함. ai.daum.net에 등록된 파트너만 됩니다 | `tab` |
-| `data-partner` | `inside`에서 쓸 파트너 이름 | `doongdoong` |
+| `data-partner` | `inside`에서 쓸 파트너 이름 | `ieum-for-all` |
 
-## 본문을 찾는 순서
+## 페이지 글도 함께 보내기
+
+이음큐브가 주소만으로 읽지 못하는 페이지라면 `data-text="on"`을 적어 주셔요. 본문은 이 순서로 찾습니다.
 
 1. `data-context`로 정한 곳
 2. 페이지에 `data-moai-context`가 적힌 곳
@@ -43,7 +45,9 @@ Daum 뉴스처럼 페이지 안에서 바로 답하게 하려면 ai.daum.net이 
 
 ## 무엇을 보내나요
 
-질문을 보낼 때 질문, 페이지의 제목과 주소, 페이지에 보이는 글 일부가 ai.daum.net으로 갑니다. 새 탭의 주소에 담겨 가므로 방문 기록이나 서버 기록에 남을 수 있습니다. 이메일, 전화번호, 주민등록번호, 카드번호처럼 보이는 것은 가리지만 완전하지는 않습니다.
+질문을 보낼 때 질문과 페이지의 제목, 주소만 ai.daum.net으로 갑니다. 주소에 든 토큰이나 이메일은 빼고 보냅니다.
+
+`data-text="on"`이면 페이지에 보이는 글 일부도 갑니다. 새 탭의 주소에 담겨 가므로 방문 기록이나 서버 기록에 남을 수 있습니다. 이메일, 전화번호, 주민등록번호, 카드번호처럼 보이는 것은 가리지만 완전하지는 않습니다.
 
 메일함, 주문 내역, 관리자 화면처럼 로그인한 사람만 보는 페이지에는 달지 마셔요.
 

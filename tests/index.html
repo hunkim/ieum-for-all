@@ -46,7 +46,18 @@ const check = (r, yes, no) => { const b = r.content?.body ?? ""; return [...yes.
     await wait(() => got.length > 1);
     report("spa", [...first, ...check(got[1], ["나중글"], ["처음글", "옆글"])]); f.remove();
   } catch (e) { report("spa", [e.message]); }
-  try { // 새 탭 방식
+  try { // 기본값: 제목과 주소만 보낸다
+    const f = document.createElement("iframe");
+    f.src = "cases/tab-url.html?id=7&token=abc#top"; document.body.append(f);
+    await new Promise(r => f.onload = r);
+    const w = f.contentWindow; let q;
+    w.open = u => { q = new URL(u).searchParams.get("q"); return null; };
+    await wait(() => w.InsideSDK?.fab.element);
+    w.InsideSDK.fab.element.querySelector("button").click();
+    [...w.document.querySelectorAll("[data-copilot-root]")].map(h => h.shadowRoot?.querySelector(".tips button")).find(Boolean).click();
+    report("tab-url", q === `세 줄로 요약해줘 (지금 보는 페이지: 빵집 안내 ${location.origin}/tests/cases/tab-url.html?id=7 )` ? [] : [q]); f.remove();
+  } catch (e) { report("tab-url", [e.message]); }
+  try { // 새 탭 방식, 페이지 글도 함께
     const f = document.createElement("iframe");
     f.src = "cases/tab.html?id=7&token=abc&to=a@b.com#top"; document.body.append(f);
     await new Promise(r => f.onload = r);

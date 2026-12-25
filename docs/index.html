@@ -59,7 +59,7 @@ footer{font-size:15px}
   <div>
     <h1>코드 한 줄로<br>둥둥이를 답니다</h1>
     <p>내 웹페이지 오른쪽 아래에 #이음큐브 둥둥이가 떠 있게 됩니다. 누르고 물어보면 지금 보는 페이지를 읽고 답하고요, 페이지에 없는 것도 이음큐브가 답해 줍니다!</p>
-    <div class="code"><pre id="line">&lt;script src="https://hunkim.github.io/ieum-for-all/doongdoong.js" async&gt;&lt;/script&gt;</pre><button id="copy" type="button">복사</button></div>
+    <div class="code"><pre id="line">&lt;script src="https://hunkim.github.io/ieum-for-all/ieum-for-all.js" async&gt;&lt;/script&gt;</pre><button id="copy" type="button">복사</button></div>
     <p class="note"><code>&lt;/body&gt;</code> 바로 위에 붙여 넣으면 끝입니다. 가입도, 키도 필요 없습니다. 이 페이지 오른쪽 아래에도 달아 두었으니 눌러 보셔요!</p>
   </div>
   <div class="win" role="img" aria-label="동작 예시: 웹페이지 위에 둥둥이가 떠 있고, 페이지에 대한 질문과 일반 질문에 모두 답하는 모습">
@@ -79,7 +79,7 @@ footer{font-size:15px}
   <h2>이렇게 움직입니다</h2>
   <ol class="steps">
     <li><strong>1</strong><h3>둥둥이를 누르고 물어보면</h3>페이지 안에 입력창이 뜹니다. 쓰고 엔터를 누르셔요.</li>
-    <li><strong>2</strong><h3>새 탭에서 이음큐브가 답합니다</h3>지금 보는 페이지의 글이 질문과 함께 입력창에 채워져 있습니다. 전송을 한 번 눌러 주시면 됩니다.</li>
+    <li><strong>2</strong><h3>새 탭에서 이음큐브가 답합니다</h3>질문과 지금 보는 페이지의 주소가 입력창에 채워져 있습니다. 전송을 한 번 눌러 주시면 이음큐브가 그 페이지를 읽고 답합니다.</li>
     <li><strong>3</strong><h3>다른 것도 물어보셔요</h3>페이지 이름 옆의 ×를 누르면 페이지 없이 질문만 보냅니다. 짧은 질문은 누르지 않아도 바로 답합니다.</li>
   </ol>
 </div></section>
@@ -93,8 +93,8 @@ footer{font-size:15px}
       <tr><td><code>data-message="무엇이든 물어보세요"</code></td><td>둥둥이 옆에 잠깐 나오는 말</td></tr>
       <tr><td><code>data-theme="dark"</code></td><td><code>light</code>, <code>dark</code>, <code>system</code> 중 하나</td></tr>
       <tr><td><code>data-right="24" data-bottom="24"</code></td><td>화면 끝에서 떨어진 거리(px)</td></tr>
-      <tr><td><code>data-context="#product"</code></td><td>본문으로 읽을 곳을 직접 정하기</td></tr>
-      <tr><td><code>data-text="off"</code></td><td>페이지 글은 빼고 제목과 주소만 보내기</td></tr>
+      <tr><td><code>data-text="on"</code></td><td>페이지 글도 함께 보내기. 이음큐브가 주소로 읽지 못하는 페이지에 씁니다</td></tr>
+      <tr><td><code>data-context="#product"</code></td><td>글을 함께 보낼 때 읽을 곳 정하기</td></tr>
       <tr><td><code>data-open="window"</code></td><td>새 탭 대신 오른쪽에 작은 창으로 열기</td></tr>
     </tbody>
   </table></div>
@@ -103,13 +103,13 @@ footer{font-size:15px}
 <section class="band dark"><div class="in two">
   <div>
     <h2>무엇을 보내는지 알고 쓰셔요</h2>
-    <p>질문을 보내면 질문, 페이지의 제목과 주소, 페이지에 보이는 글 일부(최대 3,500자)가 ai.daum.net으로 갑니다. 이 내용은 새 탭의 주소에 담기기 때문에 방문 기록에도 남을 수 있습니다.</p>
-    <p>이메일, 전화번호, 주민등록번호, 카드번호처럼 보이는 것은 가려서 보내지만 이름이나 주소까지 다 가려 주지는 못합니다.</p>
+    <p>질문을 보내면 질문과 페이지의 제목, 주소만 ai.daum.net으로 갑니다. 주소에 든 토큰이나 이메일은 빼고 보냅니다.</p>
+    <p><code>data-text="on"</code>을 적으면 페이지에 보이는 글도 최대 3,500자까지 갑니다. 이메일이나 전화번호처럼 보이는 것은 가리지만 완전하지는 않고, 방문 기록에도 남을 수 있습니다.</p>
   </div>
   <div>
     <h2>이런 곳은 피해 주셔요</h2>
     <p>메일함, 주문 내역, 관리자 화면처럼 로그인한 사람만 보는 페이지에는 달지 마셔요.</p>
-    <p>일부만 빼고 싶다면 그 자리에 <code>data-moai-ignore</code>를 적으면 됩니다.</p>
+    <p>글을 함께 보낼 때 일부만 빼고 싶다면 그 자리에 <code>data-moai-ignore</code>를 적으면 됩니다.</p>
     <div class="code" style="background:#2a2a33"><pre>&lt;div data-moai-ignore&gt;보내지 않을 내용&lt;/div&gt;</pre></div>
   </div>
 </div></section>
@@ -130,6 +130,6 @@ copy.onclick = async () => {
   setTimeout(() => copy.textContent = "복사", 1600);
 };
 </script>
-<script src="doongdoong.js" async></script>
+<script src="ieum-for-all.js" async></script>
 </body>
 </html>
