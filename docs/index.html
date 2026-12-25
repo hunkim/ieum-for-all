@@ -45,10 +45,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offse
 .page{padding:22px 22px 0;height:176px}
 .page b{display:block;font-size:20px;line-height:1.35;margin-bottom:14px}
 .page span{display:block;height:10px;border-radius:5px;background:#e6e6e1;margin-bottom:10px}
-.chat{background:var(--soft);padding:18px 20px 86px;display:grid;gap:10px;font-size:15px;line-height:1.5}
+.chat{background:var(--soft);padding:18px 20px 24px;display:grid;gap:10px;font-size:15px;line-height:1.5}
 .chat p{margin:0;padding:10px 14px;border-radius:14px;background:#fff;max-width:86%}
 .chat .me{justify-self:end;background:var(--blue);color:#fff}
-.pet{position:absolute;right:16px;bottom:14px;width:62px;height:62px}
+.tab small{margin:0}
+.pet{position:absolute;right:16px;top:140px;width:62px;height:62px}
 .pet svg{width:100%;display:block;animation:bob 2.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-7px)}}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
@@ -76,9 +77,10 @@ footer{font-size:15px}
     <div class="code"><pre id="line">&lt;script src="https://hunkim.github.io/ieum-for-all/ieum-for-all.js" async&gt;&lt;/script&gt;</pre><button id="copy" type="button">복사</button></div>
     <p class="note"><code>&lt;/body&gt;</code> 바로 위에 붙여 넣으면 끝입니다. 가입도, 키도 필요 없습니다. 이 페이지 오른쪽 아래에도 달아 두었으니 눌러 보셔요!</p>
   </div>
-  <div class="win" role="img" aria-label="동작 예시: 웹페이지 위에 둥둥이가 떠 있고, 페이지에 대한 질문과 일반 질문에 모두 답하는 모습">
+  <div class="win" role="img" aria-label="동작 예시: 웹페이지 위에 둥둥이가 떠 있고, 새 탭에서 이음큐브가 페이지에 대한 질문과 일반 질문에 모두 답하는 모습">
     <div class="bar"><i></i><i></i><i></i><small>동작 예시</small></div>
     <div class="page"><b>우리 동네 빵집, 새해 영업 안내</b><span></span><span style="width:92%"></span><span style="width:64%"></span></div>
+    <div class="bar tab"><small>새 탭에서 이음큐브가 답합니다</small></div>
     <div class="chat">
       <p class="me">1월 1일에도 열어요?</p>
       <p>이 페이지 안내를 보면 1월 1일은 쉬고 2일부터 엽니다.</p>
@@ -94,21 +96,19 @@ footer{font-size:15px}
   <ol class="steps">
     <li><strong>1</strong><h3>둥둥이를 누르고 물어보면</h3>페이지 안에 입력창이 뜹니다. 쓰고 엔터를 누르셔요.</li>
     <li><strong>2</strong><h3>새 탭에서 이음큐브가 답합니다</h3>질문과 지금 보는 페이지의 주소가 입력창에 채워져 있습니다. 전송을 한 번 눌러 주시면 이음큐브가 그 페이지를 읽고 답합니다.</li>
-    <li><strong>3</strong><h3>다른 것도 물어보셔요</h3>페이지 이름 옆의 ×를 누르면 페이지 없이 질문만 보냅니다. 짧은 질문은 누르지 않아도 바로 답합니다.</li>
+    <li><strong>3</strong><h3>다른 것도 물어보셔요</h3>페이지 이름 옆의 ×를 누르면 페이지 없이 질문만 보냅니다. 100자 이하의 질문은 누르지 않아도 바로 답합니다.</li>
   </ol>
 </div></section>
 
 <section class="band soft"><div class="in">
   <h2>바꾸고 싶은 것이 있다면</h2>
-  <p>그냥 두셔도 잘 됩니다. 필요할 때만 스크립트 태그에 적어 주셔요!</p>
+  <p>그냥 두셔도 잘 됩니다. 필요할 때만 스크립트 태그에 적어 주셔요! 나머지 설정은 <a href="https://github.com/hunkim/ieum-for-all#설정">GitHub</a>에 있습니다.</p>
   <div class="wrap"><table class="set">
     <thead><tr><th>적는 것</th><th>하는 일</th></tr></thead>
     <tbody>
       <tr><td><code>data-message="무엇이든 물어보세요"</code></td><td>둥둥이 옆에 잠깐 나오는 말</td></tr>
       <tr><td><code>data-theme="dark"</code></td><td><code>light</code>, <code>dark</code>, <code>system</code> 중 하나</td></tr>
       <tr><td><code>data-right="24" data-bottom="24"</code></td><td>화면 끝에서 떨어진 거리(px)</td></tr>
-      <tr><td><code>data-text="on"</code></td><td>페이지 글도 함께 보내기. 이음큐브가 주소로 읽지 못하는 페이지에 씁니다</td></tr>
-      <tr><td><code>data-context="#product"</code></td><td>글을 함께 보낼 때 읽을 곳 정하기</td></tr>
       <tr><td><code>data-open="window"</code></td><td>새 탭 대신 오른쪽에 작은 창으로 열기</td></tr>
     </tbody>
   </table></div>
@@ -122,20 +122,19 @@ footer{font-size:15px}
 <section class="band dark"><div class="in two">
   <div>
     <h2>무엇을 보내는지 알고 쓰셔요</h2>
-    <p>질문을 보내면 질문과 페이지의 제목, 주소만 ai.daum.net으로 갑니다. 주소에 든 토큰이나 이메일은 빼고 보냅니다.</p>
-    <p><code>data-text="on"</code>을 적으면 페이지에 보이는 글도 최대 3,500자까지 갑니다. 이메일이나 전화번호처럼 보이는 것은 가리지만 완전하지는 않고, 방문 기록에도 남을 수 있습니다.</p>
+    <p>질문을 보내면 질문과 페이지의 제목, 주소가 ai.daum.net으로 갑니다. 페이지 글은 보내지 않고, 이음큐브가 주소를 열어 직접 읽습니다.</p>
+    <p>주소에 토큰이나 이메일처럼 보이는 값이 있으면 빼지만 완전하지는 않습니다. 보낸 내용은 방문 기록에 남을 수 있습니다.</p>
   </div>
   <div>
-    <h2>이런 곳은 피해 주셔요</h2>
-    <p>메일함, 주문 내역, 관리자 화면처럼 로그인한 사람만 보는 페이지에는 달지 마셔요.</p>
-    <p>글을 함께 보낼 때 일부만 빼고 싶다면 그 자리에 <code>data-moai-ignore</code>를 적으면 됩니다.</p>
-    <div class="code" style="background:#2a2a33"><pre>&lt;div data-moai-ignore&gt;보내지 않을 내용&lt;/div&gt;</pre></div>
+    <h2>이런 페이지는 읽지 못합니다</h2>
+    <p>로그인해야 보이는 페이지나 회사 안에서만 열리는 페이지는 이음큐브가 열어 볼 수 없습니다. 제목이나 주소에 개인정보가 들어 있을 수도 있으니 이런 곳에는 달지 마셔요.</p>
+    <p>본문 밖에 있는 알림 띠 같은 내용은 놓치기도 합니다.</p>
   </div>
 </div></section>
 
 <section class="band"><div class="in">
   <h2>곧 새 탭 없이 답하게 하고 싶습니다</h2>
-  <p>Daum 뉴스의 둥둥이는 페이지 안에서 바로 답합니다. 다른 사이트에서도 그렇게 되려면 ai.daum.net이 열어 주어야 하는데요, 필요한 것을 정리해서 <a href="https://github.com/hunkim/ieum-for-all/blob/main/REQUEST.md">요청해 두었습니다</a>. 열리면 붙여 넣은 한 줄은 그대로 두셔도 됩니다!</p>
+  <p>Daum 뉴스의 둥둥이는 페이지 안에서 바로 답합니다. 다른 사이트에서도 그렇게 되려면 ai.daum.net이 열어 주어야 하는데요, 필요한 것을 정리해서 <a href="https://github.com/hunkim/ieum-for-all/blob/main/REQUEST.md">요청해 두었습니다</a>. 열리면 붙여 넣은 한 줄은 그대로 두셔도 됩니다! 버전을 고정하셨다면 새 코드로 바꿔 주셔요.</p>
 </div></section>
 </main>
 
