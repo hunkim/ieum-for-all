@@ -31,6 +31,20 @@ Daum 뉴스처럼 페이지 안에서 바로 답하게 하려면 ai.daum.net이 
 | `data-mode` | `inside`면 페이지 안에서 답함. ai.daum.net에 등록된 파트너만 됩니다 | `tab` |
 | `data-partner` | `inside`에서 쓸 파트너 이름 | `ieum-for-all` |
 
+## 버전 고정하기
+
+위의 한 줄은 늘 최신이라 `main`을 고치면 바로 바뀝니다. 회사 사이트처럼 저절로 바뀌면 안 되는 곳에는 이 코드를 써 주셔요.
+
+```html
+<script src="https://hunkim.github.io/ieum-for-all/1.0.0/ieum-for-all.js"
+  integrity="sha384-vkut6LOocUpwbG+7dUq1TZzDZVlETj5ApxNouUHP40gUTS4gn50S82jimGJ6Q7lo"
+  crossorigin="anonymous" async></script>
+```
+
+파일이 조금이라도 바뀌면 `integrity`가 맞지 않아 브라우저가 실행하지 않습니다. 새 버전은 직접 바꿔 넣으셔야 합니다. 이 스크립트가 불러오는 Daum의 InsideSDK는 고정되지 않고 늘 최신입니다.
+
+새 버전을 낼 때는 `docs/1.1.0/`처럼 새 폴더를 만듭니다. 이미 낸 버전의 파일은 고치지 않습니다.
+
 ## 페이지 글도 함께 보내기
 
 이음큐브가 주소만으로 읽지 못하는 페이지라면 `data-text="on"`을 적어 주셔요. 본문은 이 순서로 찾습니다.
